@@ -1,15 +1,60 @@
 # Near
 
-Near is a static UI/UX portfolio built with Astro, Tailwind CSS v4 and TypeScript. The English page lives at `/` and the Indonesian page at `/id/`. See [DESIGN.md](DESIGN.md) for the visual system and motion controls.
+**Live on Vercel** · [English](https://near-mu.vercel.app/) · [Bahasa Indonesia](https://near-mu.vercel.app/id/)
 
-## Get started
+Near is a UI/UX design portfolio built with Astro, TypeScript and Tailwind CSS v4. Motion and WebGL power the interactions. See [DESIGN.md](DESIGN.md) for the visual system.
 
-Use Node.js 24 and npm. In Windows PowerShell, run the following from the project folder. On macOS or Linux, replace `npm.cmd` with `npm`.
+## Run the project
+
+You'll need [Node.js](https://nodejs.org/) 24 or newer, npm and Git. The portfolio runs locally without a database, API keys or a Vercel account.
+
+### First run
+
+If you already have the repository, open a terminal in the folder containing `package.json` and skip the clone step.
+
+```sh
+git clone https://github.com/fayura-u/Near.git
+cd Near
+```
+
+Install the dependencies from `package-lock.json` and start Astro. Choose the commands for your terminal.
+
+**Windows PowerShell**
 
 ```powershell
 npm.cmd ci
 npm.cmd run dev
 ```
+
+**macOS or Linux**
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost:4321](http://localhost:4321/) for English or [localhost:4321/id/](http://localhost:4321/id/) for Indonesian. If port 4321 is busy, use the **Local** URL Astro prints in the terminal. Keep the terminal open while you work. Press **Ctrl+C** to stop the server.
+
+### Next time
+
+From the project folder, run `npm.cmd run dev` in PowerShell or `npm run dev` on macOS and Linux. Run `npm ci` again if the lockfile changes. In PowerShell, use `npm.cmd` for all npm commands below if Windows blocks `npm.ps1`.
+
+### Preview the production build
+
+Stop the development server, then run these commands from the project folder.
+
+```sh
+npm run build
+npm run preview
+```
+
+The build validates the YAML content and writes the static site to `dist/`. Preview serves that build locally. Rebuild after edits to see them in preview. Neither command publishes to Vercel.
+
+### If animations are missing
+
+Near respects [reduced motion preferences](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion). If the headline, glass and scroll badge all stay still and the pause button is missing, check your device's motion settings. On Windows 11, go to **Settings → Accessibility → Visual effects → Animation effects**. Turn it on and reload the page if you want animations.
+
+If only the glass stays still, the browser may be using the static image fallback. Check whether WebGL is available in that browser.
 
 ## Write the portfolio
 
