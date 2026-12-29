@@ -1,0 +1,32 @@
+@theme static {
+  --color-obsidian: #000000;
+  --color-paper: #ffffff;
+  --color-inkstone: #181818;
+  --color-slate-pill: #636363;
+  --color-felt-gray: #6d6d6d;
+  --color-pewter: #808080;
+  --color-ash-mist: #9a9a9a;
+  --gradient-iridescent: linear-gradient(90deg, #a0e0ab, #ffac2e 50%, #a52d25);
+  --font-sans: "Roobert", "DM Sans Variable", system-ui, sans-serif;
+  --text-label: 11px;
+  --text-caption: 12px;
+  --text-body-sm: 16px;
+  --text-body: 18px;
+  --text-subheading: 39px;
+  --text-subheading-lg: 45px;
+  --text-heading-sm: 54px;
+  --text-heading: 78px;
+  --text-heading-lg: 94px;
+  --text-display: 225px;
+  --spacing: 4px;
+  --spacing-section: 46px;
+  --spacing-inset: 34px;
+  --spacing-element: 14px;
+  --container-gallery: 1078px;
+  --radius-edge: 0px;
+  --radius-pill: 75px;
+  --ease-glide: cubic-bezier(0.19, 1, 0.22, 1);
+  --duration-short: 400ms;
+  --duration-hover: 800ms;
+  --duration-glide: 1250ms;
+}

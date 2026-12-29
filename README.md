@@ -1,6 +1,6 @@
 # Near
 
-Near is a local workspace for a UI/UX designer's portfolio. This first phase covers writing, validation, and developer tools. There is no website or development server yet.
+Near is a static UI/UX portfolio built with Astro, Tailwind CSS v4 and TypeScript. The English page lives at `/` and the Indonesian page at `/id/`. See [DESIGN.md](DESIGN.md) for the visual system and motion controls.
 
 ## Get started
 
@@ -8,7 +8,7 @@ Use Node.js 24 and npm. In Windows PowerShell, run the following from the projec
 
 ```powershell
 npm.cmd ci
-npm.cmd run check
+npm.cmd run dev
 ```
 
 ## Write the portfolio
@@ -23,7 +23,10 @@ npm.cmd run check
      Explain how feedback affected the next iteration.
    ```
 
-4. Change `draft` to `false` in each file when it is complete. Run `npm.cmd run check:content` for feedback. This only checks the files locally. A draft flag does not make material confidential.
+4. To include a cover, put the file in `public/work/`, enter a path like `"/work/research.webp"` in `cover`, and describe the image in `alt`.
+5. Change `draft` to `false` in each file when it is complete. Run `npm.cmd run check:content` for feedback. Draft content is omitted from the built pages. All files under `public/` are copied to the build, including unused images.
+
+The preview uses a sample introduction until the profile is ready. A finished profile enables the email link, with optional CV and LinkedIn links. The two concept studies and their AI-generated mockups disappear from the page when you finish your first project. Projects sort by filename. Both languages share your YAML text. The navigation, sample content and section headings are localized.
 
 ## Content references
 
@@ -33,14 +36,14 @@ Start with two or three projects that show different strengths. A short, specifi
 - [Max Hoy](https://escapade.io/) separates the challenge, personal contribution, and outcome. Describe what you observed, what you chose, and what changed. If the work stopped at a prototype, say what the test taught you.
 - [Elif Sarıkaya](https://www.elifsarikaya.net/) pairs a concise introduction with project context and ways to get in touch. Add a period and collaborators where they clarify your role.
 
-The [Monopo Saigon reference](https://styles.refero.design/style/3e52dd36-6ab1-48c6-bc40-47ef6d33abc2) is saved for a later design phase.
-
 ## Maintenance
 
 The content lives in plain YAML files. Node runs the TypeScript scripts directly. Zod checks the fields, the built-in Node test runner covers the rules, and Prettier formats the repository. The npm lockfile records the installed versions.
 
-| Command                     | Purpose                                     |
-| --------------------------- | ------------------------------------------- |
-| `npm.cmd run check:content` | Check just the profile and project files    |
-| `npm.cmd run check`         | Check types, tests, content, and formatting |
-| `npm.cmd run format`        | Apply formatting                            |
+| Command                     | Purpose                                                 |
+| --------------------------- | ------------------------------------------------------- |
+| `npm.cmd run check:content` | Check just the profile and project files                |
+| `npm.cmd run check`         | Check types, tests, content, and formatting             |
+| `npm.cmd run format`        | Apply formatting                                        |
+| `npm.cmd run build`         | Validate content and build the static site into `dist/` |
+| `npm.cmd run preview`       | Serve the last build locally                            |

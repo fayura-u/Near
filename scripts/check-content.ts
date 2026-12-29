@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { z } from "zod";
 import { profile, project, projectId } from "./content.ts";
@@ -6,6 +6,14 @@ import { profile, project, projectId } from "./content.ts";
 function check(path: string, schema: typeof profile | typeof project) {
   try {
     const data = schema.parse(parse(readFileSync(path, "utf8")));
+    if (
+      !data.draft &&
+      "cover" in data &&
+      data.cover &&
+      !existsSync("public" + data.cover)
+    ) {
+      throw new Error("Missing cover image in public" + data.cover);
+    }
     console.log(`${path} — ${data.draft ? "draft" : "ready"}`);
   } catch (error) {
     const message =

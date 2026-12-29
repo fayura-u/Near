@@ -23,6 +23,17 @@ test("a case study can describe a qualitative outcome", () => {
     outcome: "Participants resumed work without help in the second test.",
   };
   assert.ok(project.safeParse(study).success);
+  assert.ok(
+    project.safeParse({
+      ...study,
+      cover: "/work/sample.webp",
+      alt: "A route map",
+    }).success,
+  );
+  assert.equal(
+    project.safeParse({ ...study, cover: "/work/../file.jpg" }).success,
+    false,
+  );
   assert.equal(
     project.safeParse({ ...study, contribution: " " }).success,
     false,

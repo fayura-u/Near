@@ -1,8 +1,12 @@
 {
   "compilerOptions": {
     "target": "ES2024",
-    "module": "NodeNext",
-    "types": ["node"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "esModuleInterop": true,
+    "types": ["node", "astro/client"],
+    "jsx": "preserve",
+    "jsxImportSource": "astro",
     "strict": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
@@ -11,5 +15,5 @@
     "noUncheckedIndexedAccess": true,
     "skipLibCheck": true
   },
-  "include": ["scripts", "tests"]
+  "include": ["scripts", "tests", "src", ".astro/types.d.ts"]
 }
