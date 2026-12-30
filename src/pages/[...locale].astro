@@ -1,4 +1,5 @@
 ---
+import ProjectLinks from "../components/ProjectLinks.astro";
 import { portfolio } from "../lib/portfolio";
 import "../styles/site.css";
 import "@fontsource-variable/dm-sans/wght.css";
@@ -6,7 +7,7 @@ export function getStaticPaths() {
   return [{ params: { locale: undefined } }, { params: { locale: "id" } }];
 }
 const id = Astro.params.locale === "id";
-const { t, author, studies, concepts } = portfolio(id);
+const { t, author, studies } = portfolio(id);
 const links = [
   ["work", t("Work", "Karya")],
   ["approach", t("Approach", "Proses")],
@@ -37,7 +38,6 @@ const steps = [
   ],
 ];
 const work = t("Selected work", "Karya pilihan");
-const concept = t("Concept", "Konsep");
 const close = t("Close", "Tutup");
 const back = t("Back to top", "Kembali ke atas");
 const scroll = t("SCROLL DOWN", "GULIR TURUN");
@@ -169,13 +169,13 @@ const scroll = t("SCROLL DOWN", "GULIR TURUN");
               aria-controls={"study-" + entry.id}
             >
               {entry.cover && (
-                <span class="art">
+                <span class:list={["art", { screenshot: entry.website }]}>
                   <img
                     src={entry.cover}
                     loading="lazy"
                     alt={entry.alt || ""}
-                    width="1586"
-                    height="992"
+                    width="1920"
+                    height="1200"
                   />
                 </span>
               )}
@@ -185,15 +185,17 @@ const scroll = t("SCROLL DOWN", "GULIR TURUN");
                 </span>
                 <span class="project-name">{entry.title}</span>
                 <span class="meta">
-                  {[entry.role, concepts ? concept : entry.period]
-                    .filter(Boolean)
-                    .join(" / ")}
+                  {[entry.role, entry.period].filter(Boolean).join(" / ")}
                 </span>
                 <span class="arrow" aria-hidden="true">
                   ↗
                 </span>
               </span>
             </button>
+            <ProjectLinks
+              entry={entry}
+              label={t("Visit website", "Buka situs")}
+            />
           </article>
         ))}
       </section>
@@ -281,21 +283,23 @@ const scroll = t("SCROLL DOWN", "GULIR TURUN");
         </form>
         <div class="wrap">
           <p class="eyebrow">
-            {[entry.role, entry.period, entry.team, concepts ? concept : ""]
-              .filter(Boolean)
-              .join(" / ")}
+            {[entry.role, entry.period, entry.team].filter(Boolean).join(" / ")}
           </p>
           <h2 id={"heading-" + entry.id + "-title"} class="title">
             {entry.title}
           </h2>
           <p class="summary">{entry.summary}</p>
+          <ProjectLinks
+            entry={entry}
+            label={t("Visit website", "Buka situs")}
+          />
           {entry.cover && (
             <img
               loading="lazy"
               src={entry.cover}
               alt={entry.alt || ""}
-              width="1586"
-              height="992"
+              width="1920"
+              height="1200"
             />
           )}
           {[

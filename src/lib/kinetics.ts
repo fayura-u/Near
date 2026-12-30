@@ -84,7 +84,7 @@ export function galleryMotion() {
     effects.length = 0;
     if (!enabled()) return;
     for (const image of document.querySelectorAll<HTMLImageElement>(
-      ".art img",
+      ".art:not(.screenshot) img",
     )) {
       const movement = animate(
         image,

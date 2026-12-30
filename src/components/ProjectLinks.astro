@@ -1,0 +1,57 @@
+﻿---
+interface Props {
+  entry: { title: string; website?: string; github?: string };
+  label: string;
+}
+const { entry, label } = Astro.props;
+const links = [
+  [label, entry.website],
+  ["GitHub", entry.github],
+];
+---
+
+{links.some(([, url]) => url) && (
+  <div class="project-links">
+    {links.map(
+      ([text, url]) =>
+        url && (
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            {text}
+            <span class="sr-only"> {entry.title}</span>{" "}
+            <span aria-hidden="true">↗</span>
+          </a>
+        ),
+    )}
+  </div>
+)}
+<style>
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    font-size: 15px;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+  :global(.project) .project-links {
+    margin-left: 54px;
+  }
+  :global(dialog) .project-links {
+    margin-block: -24px var(--spacing-section);
+  }
+  @media (max-width: 700px) {
+    :global(.project) .project-links {
+      margin-left: 0;
+    }
+  }
+</style>

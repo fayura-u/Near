@@ -71,7 +71,7 @@ If only the glass stays still, the browser may be using the static image fallbac
 4. To include a cover, put the file in `public/work/`, enter a path like `"/work/research.webp"` in `cover`, and describe the image in `alt`.
 5. Change `draft` to `false` in each file when it is complete. Run `npm.cmd run check:content` for feedback. Draft content is omitted from the built pages. All files under `public/` are copied to the build, including unused images.
 
-The preview uses a sample introduction until the profile is ready. A finished profile enables the email link, with optional CV and LinkedIn links. The two concept studies and their AI-generated mockups disappear from the page when you finish your first project. Projects sort by filename. Both languages share your YAML text. The navigation, sample content and section headings are localized.
+The preview uses a sample introduction until the profile is ready. A finished profile enables the email link, with optional CV and LinkedIn links. Projects sort by filename. Set `website` and `github` to public URLs to show links in the gallery and case study. Both languages use the same text unless you add an `indonesian` block as in [Tempo](content/projects/01-tempo.yaml).
 
 ## Content references
 

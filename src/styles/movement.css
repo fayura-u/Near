@@ -142,7 +142,7 @@ h1 em {
   .art img {
     transition: scale var(--duration-glide) var(--ease-glide);
   }
-  .project button:is(:hover, :focus-visible) img {
+  .project button:is(:hover, :focus-visible) .art:not(.screenshot) img {
     scale: 1.045;
   }
   .project.waiting:not(:focus-within) img {

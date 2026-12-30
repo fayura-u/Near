@@ -1,0 +1,18 @@
+﻿draft: false
+title: Tempo
+role: Running web app
+website: https://tempo-ecru-three.vercel.app/
+github: https://github.com/fayura-u/Tempo
+cover: /work/tempo.webp
+alt: Tempo dashboard with a Start Run button, weekly distance chart and guided run.
+summary: Start a run, follow a guided session or bring in a run from your watch.
+challenge: A runner heading out the door needs a timer right away. After a run, they may want to compare their pace and distance across the week.
+contribution: I put Start Run and Set Goal above the weekly chart. The timer starts without location access, and runners can turn on GPS when they need distance tracking.
+outcome: Runners can save sessions and import GPX files without an account. Tempo keeps summaries in the browser and discards imported route coordinates.
+indonesian:
+  role: Aplikasi web lari
+  alt: Dasbor Tempo dengan tombol mulai lari, grafik jarak mingguan, dan latihan terpandu.
+  summary: Mulai berlari, ikuti latihan terpandu, atau impor catatan lari dari jam tangan.
+  challenge: Sebelum berangkat, pelari ingin segera menyalakan pengatur waktu. Setelah berlari, mereka bisa meluangkan waktu untuk membandingkan pace dan jarak sepanjang minggu.
+  contribution: Saya menempatkan tombol mulai lari dan pengaturan target di atas grafik mingguan. Pengatur waktu bisa langsung berjalan tanpa izin lokasi. Pelari dapat menyalakan GPS untuk mengukur jarak.
+  outcome: Pelari bisa menyimpan sesi dan mengimpor berkas GPX tanpa akun. Tempo menyimpan ringkasan di peramban dan menghapus koordinat rute setelah impor.

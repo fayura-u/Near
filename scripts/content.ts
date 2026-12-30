@@ -31,6 +31,18 @@ function projectFields(draft: boolean) {
     role: required,
     period: text.optional(),
     team: text.optional(),
+    website: optionalLink,
+    github: optionalLink,
+    indonesian: z
+      .strictObject({
+        summary: required,
+        role: required,
+        alt: text.optional(),
+        challenge: required,
+        contribution: required,
+        outcome: required,
+      })
+      .optional(),
     cover: z
       .string()
       .regex(/^\/work\/[\w-]+\.(webp|png|jpe?g|avif)$/i)

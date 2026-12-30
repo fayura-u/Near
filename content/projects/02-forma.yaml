@@ -1,0 +1,18 @@
+﻿draft: false
+title: Forma
+role: Architecture journal
+website: https://forma-steel-tau.vercel.app/
+github: https://github.com/fayura-u/Forma
+cover: /work/forma.webp
+alt: Forma journal cover featuring House Among Pines in Nagano, Japan.
+summary: An architecture journal that opens with a single photograph from the latest issue.
+challenge: Some readers come to discover a building. Others remember a project and want to find it again, even after a new issue takes over the cover.
+contribution: I used a full-width photograph as the way into the featured story. The project index, past issues and search stay in the header so readers can skip straight to the archive.
+outcome: Readers can open the featured building from its title, browse an entire issue or search for an individual project.
+indonesian:
+  role: Jurnal arsitektur
+  alt: Sampul jurnal Forma menampilkan House Among Pines di Nagano, Jepang.
+  summary: Jurnal arsitektur yang dibuka dengan satu foto dari edisi terbaru.
+  challenge: Sebagian pembaca datang untuk menemukan karya baru. Sebagian lagi ingin kembali ke proyek yang pernah mereka lihat, meski sampulnya sudah berganti.
+  contribution: Saya menggunakan foto selebar layar sebagai pintu masuk ke liputan utama. Indeks proyek, daftar edisi, dan pencarian tetap tersedia di bagian atas agar pembaca bisa langsung menuju arsip.
+  outcome: Pembaca dapat membuka liputan utama lewat judul di sampul, menelusuri satu edisi penuh, atau mencari proyek tertentu.
